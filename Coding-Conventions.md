@@ -226,6 +226,8 @@ public MyClass
 ```
 
 * **Element Comments:** I'm a big fan of code comments and I'll generally write formatted comments for types etc, before I actually write any actual code.  The comment is essentially the specification for the type and by the time I've finished writing the comment I'll have a really good handle on how the implementation will go.  Please use all of the C# comment formatting goodies.  This only takes a few extra moments and someday we may need to render these into a nicely formatted document when the company acquiring Neon is doing technical due diligence.
+
+  See [Documenting your code with XML comments](https://docs.microsoft.com/en-us/dotnet/csharp/codedoc)
 ```
 // DO THIS:
 
