@@ -108,6 +108,27 @@ public MyType
 
 ### Other Conventions
 
+* Assertions and Argument checking: The `System.Diagnostics.Contracts` namespace defines the `static Covenant` class (which is actually implemented in `Neon.Common` (see [this](https://github.com/nforgeio/neonKUBE/blob/master/Lib/Neon.Common/Diagnostics/Covenant.cs).  This class has methods for asserting the correctness of parameter values and program state within your code.  You should use these when you need to verify that method arguments are valid, especially for libraries with general use methods.  Here are some examples:
+```
+using System.Diagnostics.Contracts;
+
+public class MyClass
+{
+    public string MakeUppercase(string value)
+    {
+        Covenant.Requres<ArgumentNullException>(value != null);
+
+        return value.ToUpper();
+    }
+
+    public int Divide(double numerator, double denominator)
+    {
+        Covenant.Requres<ArgumentException>(deniminator != 0.0);
+
+        return numerator / denominator;
+    }
+}
+
 * `if`, `else`, `for`, `while` and `using` statements should always use braces `{ }` around sub-statements, even if there's just one statement.  These are much easier to see than indentation and is a very common convention (and I believe modern languages such as GO enforce this).
 ```
 // DO THIS:
